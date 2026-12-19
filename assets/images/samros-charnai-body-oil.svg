@@ -1,0 +1,35 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 380" width="480" height="380">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F8F1E3"/>
+      <stop offset="100%" stop-color="#E7D7B9"/>
+    </linearGradient>
+    <linearGradient id="bottleGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#D49B3E"/>
+      <stop offset="100%" stop-color="#8E5D14"/>
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#D4A656"/>
+      <stop offset="50%" stop-color="#F1D392"/>
+      <stop offset="100%" stop-color="#B07E2E"/>
+    </linearGradient>
+  </defs>
+  <rect width="480" height="380" fill="url(#bgGrad)"/>
+  <circle cx="380" cy="84" r="110" fill="#B88435" opacity="0.10"/>
+  <circle cx="96" cy="296" r="95" fill="#B88435" opacity="0.12"/>
+  <!-- Studio stone podium -->
+  <path d="M56 312 Q240 296 424 312 L480 380 L0 380 Z" fill="rgba(255,255,255,0.28)"/>
+  <!-- Decorative botanical leaves -->
+  <path d="M96 290 Q120 220 165 250 Q135 295 96 290 Z" fill="#B88435" opacity="0.32"/>
+  <path d="M384 286 Q350 215 312 248 Q340 295 384 286 Z" fill="#B88435" opacity="0.28"/>
+        <ellipse cx="240" cy="318" rx="66" ry="11" fill="rgba(0,0,0,0.18)"/>
+      <rect x="226" y="84" width="28" height="28" rx="4" fill="url(#goldGrad)"/>
+      <rect x="214" y="112" width="52" height="18" rx="4" fill="#1F2924"/>
+      <rect x="194" y="130" width="92" height="182" rx="18" fill="url(#bottleGrad)" stroke="rgba(255,255,255,0.45)" stroke-width="1.5"/>
+      <rect x="206" y="164" width="68" height="112" rx="8" fill="rgba(255,255,255,0.92)"/>
+      <text x="240" y="190" text-anchor="middle" font-family="Georgia,serif" font-size="10" font-weight="bold" fill="#0E3B2E">SAMROS CHARNAI</text>
+      <line x1="216" y1="199" x2="264" y2="199" stroke="#B88435" stroke-width="1.2"/>
+      <text x="240" y="220" text-anchor="middle" font-family="sans-serif" font-size="8.5" font-weight="bold" fill="#16221D">SAFFRON BODY OIL</text>
+      <text x="240" y="242" text-anchor="middle" font-family="sans-serif" font-size="7.5" fill="#5A6660">120 ml • Spa</text>
+      <rect x="203" y="142" width="10" height="156" rx="5" fill="rgba(255,255,255,0.22)"/>
+</svg>

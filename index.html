@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="km" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PPDMCARE Digital Catalog — PDMCARE &amp; Samros Charnai</title>
+  <meta name="description" content="PPDMCARE Digital Catalog — Interactive digital catalog book, price list posters, and full POS sales workspace for PDMCARE and Samros Charnai." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Sans+Khmer:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <script defer src="js/data.js"></script>
+  <script defer src="js/app.js"></script>
+</head>
+<body>
+  <!-- TOP TASK BAR -->
+  <header class="taskbar" id="taskbar">
+    <div class="taskbar-inner">
+      <a href="#home" class="brand-logo" data-nav="home" aria-label="PPDMCARE Home">
+        <span class="brand-emblem">P</span>
+        <span class="brand-text">
+          <strong>PPDMCARE</strong>
+          <small data-i18n="brandTag">Digital Catalog Book</small>
+        </span>
+      </a>
+
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="taskbar-nav" id="taskbarNav" aria-label="Main Task Bar">
+        <button class="nav-link active" data-nav="home">
+          <span class="nav-dot"></span>
+          <span data-i18n="navHome">Home</span>
+        </button>
+        <button class="nav-link" data-nav="all-sku">
+          <span data-i18n="navAllSku">All SKU</span>
+          <span class="nav-pill" id="skuCountBadge">12</span>
+        </button>
+        <div class="nav-dropdown">
+          <button class="nav-link" data-nav="category" id="categoryDropdownBtn">
+            <span data-i18n="navCategory">Category</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="dropdown-menu" id="categoryDropdownMenu"></div>
+        </div>
+        <button class="nav-link" data-nav="pdmcare">
+          <span>PDMCARE</span>
+        </button>
+        <button class="nav-link" data-nav="samros-charnai">
+          <span>Samros Charnai</span>
+        </button>
+        <span class="nav-divider" aria-hidden="true"></span>
+        <button class="nav-link nav-accent" data-nav="catalog-book">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          <span data-i18n="navBook">Catalog Book</span>
+        </button>
+        <button class="nav-link" data-nav="price-poster">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="12" y2="14"/></svg>
+          <span data-i18n="navPoster">Price Poster</span>
+        </button>
+        <button class="nav-link nav-sales" data-nav="sales-pos">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          <span data-i18n="navSales">Sales POS</span>
+          <span class="cart-badge" id="taskbarCartCount">0</span>
+        </button>
+      </nav>
+
+      <div class="taskbar-actions">
+        <button class="icon-btn" id="quickSearchBtn" title="Search SKU (Ctrl+K)" aria-label="Search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
+        <button class="lang-btn" id="langToggleBtn" title="Switch Language (KM / EN)">
+          <span id="langLabel">KM / EN</span>
+        </button>
+        <button class="theme-toggle" id="themeToggleBtn" aria-label="Toggle Light and Dark Mode" title="Light / Dark Mode">
+          <span class="theme-icon sun" aria-hidden="true">☀️</span>
+          <span class="theme-icon moon" aria-hidden="true">🌙</span>
+          <span class="theme-text" id="themeText">Light</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT VIEWS -->
+  <main class="app-main" id="appMain">
+    <!-- 1. HOME VIEW -->
+    <section class="view-section active" id="view-home">
+      <div class="hero-banner">
+        <div class="hero-content">
+          <div class="hero-eyebrow">
+            <span class="eyebrow-badge">EDITION 2026</span>
+            <span data-i18n="heroEyebrow">PDMCARE &amp; SAMROS CHARNAI OFFICIAL CATALOG</span>
+          </div>
+          <h1 class="hero-title" data-i18n="heroTitle">សៀវភៅកាតាឡុកឌីជីថល និងប្រព័ន្ធលក់ PPDMCARE</h1>
+          <p class="hero-subtitle" data-i18n="heroSubtitle">
+            ស្វែងរកផលិតផលថែរក្សាសម្រស់ និងសុខភាពលំដាប់ខ្ពស់ពី PDMCARE និង Samros Charnai ក្នុងទម្រង់សៀវភៅ 1/3 Part Poster តារាងតម្លៃ និងប្រព័ន្ធលក់ពេញលេញ។
+          </p>
+          <div class="hero-cta-group">
+            <button class="btn btn-primary btn-lg" data-nav="catalog-book">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+              <span data-i18n="btnOpenBook">បើកសៀវភៅ Catalog (1/3 Part)</span>
+            </button>
+            <button class="btn btn-gold btn-lg" data-nav="price-poster">
+              <span data-i18n="btnPricePoster">មើល Poster តារាងតម្លៃ</span>
+            </button>
+            <button class="btn btn-outline btn-lg" data-nav="sales-pos">
+              <span data-i18n="btnOpenPos">ចូលផ្ទាំងលក់ (Sales POS)</span>
+            </button>
+          </div>
+          <div class="hero-metrics">
+            <div class="metric-item">
+              <strong id="homeStatSkus">12+</strong>
+              <span data-i18n="statSku">ផលិតផល SKU សរុប</span>
+            </div>
+            <div class="metric-item">
+              <strong>2</strong>
+              <span data-i18n="statBrands">ម៉ាកល្បី (PDMCARE &amp; Samros Charnai)</span>
+            </div>
+            <div class="metric-item">
+              <strong>3 Tiers</strong>
+              <span data-i18n="statTiers">តម្លៃលក់រាយ • សមាជិក • VIP</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-book-preview" data-nav="catalog-book" role="button" tabindex="0">
+          <div class="book-3d-cover">
+            <div class="book-spine"></div>
+            <div class="book-front">
+              <div class="cover-top">
+                <span>OFFICIAL DIGITAL EDITION</span>
+                <span>2026</span>
+              </div>
+              <div class="cover-center">
+                <div class="cover-monogram">P &amp; S</div>
+                <h2>PPDMCARE</h2>
+                <p>PDMCARE × SAMROS CHARNAI</p>
+                <span class="cover-kh">សៀវភៅកាតាឡុកផលិតផល &amp; តារាងតម្លៃ</span>
+              </div>
+              <div class="cover-thumbs" id="heroCoverThumbs"></div>
+              <div class="cover-bottom">
+                <span data-i18n="clickToFlip">ចុចដើម្បីបើកអានសៀវភៅ →</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BRAND DUAL SHOWCASE -->
+      <div class="section-block">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">CURATED BRAND HOUSES</span>
+            <h2 data-i18n="homeBrandsTitle">ម៉ាកផលិតផលសំខាន់ៗទាំងពីរ</h2>
+          </div>
+        </div>
+        <div class="brand-duo-grid">
+          <article class="brand-card brand-pdm" data-nav="pdmcare">
+            <div class="brand-card-body">
+              <span class="brand-pill">CLINICAL WELLNESS &amp; DERMA</span>
+              <h3>PDMCARE</h3>
+              <p data-i18n="pdmShortDesc">ផលិតផលថែរក្សាសុខភាព និងស្បែកតាមបែបវិទ្យាសាស្ត្រទំនើប៖ Collagen, Herbal Detox, Vitamin C និង Sun Defense។</p>
+              <span class="brand-link" data-i18n="exploreBrand">រុករកផលិតផល PDMCARE →</span>
+            </div>
+            <div class="brand-card-visual">
+              <img src="assets/images/pdmcare-collagen-elixir.svg" alt="PDMCARE Flagship Product" />
+            </div>
+          </article>
+
+          <article class="brand-card brand-samros" data-nav="samros-charnai">
+            <div class="brand-card-body">
+              <span class="brand-pill">KHMER BOTANICAL LUXURY</span>
+              <h3>Samros Charnai (សម្រស់ច្នៃ)</h3>
+              <p data-i18n="samrosShortDesc">សម្រស់បែបធម្មជាតិខ្មែរច្នៃប្រឌិត៖ Serum ផ្កាឈូក ម៉ាសក្រែមបំប៉នស្បែក ប្រេងលាបខ្លួនរុក្ខជាតិ និងឈុតកាដូប្រណីត។</p>
+              <span class="brand-link" data-i18n="exploreSamros">រុករកផលិតផល Samros Charnai →</span>
+            </div>
+            <div class="brand-card-visual">
+              <img src="assets/images/samros-charnai-serum.svg" alt="Samros Charnai Flagship Product" />
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- FEATURED 1/3 CATALOG PREVIEW -->
+      <div class="section-block">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">1/3 PART SHOWCASE</span>
+            <h2 data-i18n="featuredCatalogTitle">ផលិតផលពេញនិយម (ទម្រង់ 1/3 Part Box)</h2>
+          </div>
+          <button class="btn btn-outline" data-nav="catalog-book" data-i18n="viewFullBook">បើកសៀវភៅពេញ →</button>
+        </div>
+        <div class="one-third-grid" id="homeFeaturedGrid"></div>
+      </div>
+    </section>
+
+    <!-- 2. DIGITAL BOOK CATALOG VIEW (ទម្រង់សៀវភៅ Catalog 1/3 Part) -->
+    <section class="view-section" id="view-catalog-book">
+      <div class="view-header">
+        <div>
+          <span class="section-kicker">INTERACTIVE FLIPBOOK • 1/3 PART LAYOUT</span>
+          <h2 data-i18n="bookViewTitle">សៀវភៅកាតាឡុក PPDMCARE (បង្ហាញ 1/3 Part ក្នុងមួយទំព័រ)</h2>
+          <p class="muted-text" data-i18n="bookViewDesc">បង្ហាញរូបភាពផលិតផល ឈ្មោះផលិតផល និងអត្ថប្រយោជន៍ក្នុងប្រអប់ 1/3 Part នីមួយៗ ព្រមទាំងអាចចុចមើលលម្អិត ឬបន្ថែមចូលការលក់ភ្លាមៗ។</p>
+        </div>
+        <div class="book-toolbar">
+          <div class="filter-pills" id="bookBrandFilter">
+            <button class="pill active" data-book-filter="all">All Brands</button>
+            <button class="pill" data-book-filter="PDMCARE">PDMCARE</button>
+            <button class="pill" data-book-filter="Samros Charnai">Samros Charnai</button>
+          </div>
+          <div class="book-layout-toggle">
+            <button class="btn btn-sm btn-outline" id="bookSpreadToggleBtn" title="Toggle Spread / Single Sheet">
+              <span id="bookSpreadLabel">Spread View</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Book Stage -->
+      <div class="catalog-book-stage">
+        <div class="book-controls-bar">
+          <button class="btn btn-outline btn-sm" id="prevPageBtn">
+            ← <span data-i18n="prevPage">ទំព័រមុន</span>
+          </button>
+          <div class="page-dots-wrap">
+            <span class="page-indicator" id="bookPageIndicator">Page 1 / 4</span>
+            <div class="page-pills" id="bookPagePills"></div>
+          </div>
+          <button class="btn btn-primary btn-sm" id="nextPageBtn">
+            <span data-i18n="nextPage">ទំព័របន្ទាប់</span> →
+          </button>
+        </div>
+
+        <div class="book-frame" id="catalogBookFrame">
+          <!-- Book pages rendered dynamically in 1/3 Part layout -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ALL SKU VIEW -->
+    <section class="view-section" id="view-all-sku">
+      <div class="view-header">
+        <div>
+          <span class="section-kicker">MASTER PRODUCT DIRECTORY</span>
+          <h2 data-i18n="allSkuTitle">បញ្ជីផលិតផលទាំងអស់ (All SKU)</h2>
+        </div>
+        <div class="sku-controls">
+          <div class="search-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" id="allSkuSearch" placeholder="ស្វែងរកតាមឈ្មោះ ឬកូដ SKU..." />
+          </div>
+          <select id="allSkuBrandFilter" class="select-input">
+            <option value="all">ម៉ាកទាំងអស់ (All Brands)</option>
+            <option value="PDMCARE">PDMCARE</option>
+            <option value="Samros Charnai">Samros Charnai</option>
+          </select>
+          <select id="allSkuCategoryFilter" class="select-input">
+            <option value="all">ប្រភេទទាំងអស់ (All Categories)</option>
+          </select>
+          <select id="allSkuSort" class="select-input">
+            <option value="featured">តម្រៀប៖ ពេញនិយម</option>
+            <option value="price-asc">តម្លៃ៖ ទាប → ខ្ពស់</option>
+            <option value="price-desc">តម្លៃ៖ ខ្ពស់ → ទាប</option>
+            <option value="name">ឈ្មោះ៖ A → Z</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="sku-view-bar">
+        <span class="result-count" id="allSkuResultCount">Showing 12 SKUs</span>
+        <div class="view-mode-switch">
+          <button class="pill active" data-sku-layout="grid">1/3 Card Grid</button>
+          <button class="pill" data-sku-layout="table">SKU Table</button>
+        </div>
+      </div>
+
+      <div id="allSkuContainer"></div>
+    </section>
+
+    <!-- 4. CATEGORY VIEW -->
+    <section class="view-section" id="view-category">
+      <div class="view-header">
+        <div>
+          <span class="section-kicker">BROWSE BY CATEGORY</span>
+          <h2 data-i18n="categoryTitle">ប្រភេទផលិតផល (Categories)</h2>
+        </div>
+      </div>
+      <div class="category-cards-grid" id="categoryOverviewGrid"></div>
+      <div class="section-block">
+        <div class="section-head">
+          <h3 id="selectedCategoryHeading">ផលិតផលក្នុងប្រភេទ</h3>
+          <button class="btn btn-sm btn-outline" id="resetCategoryBtn">បង្ហាញទាំងអស់</button>
+        </div>
+        <div class="one-third-grid" id="categoryProductsGrid"></div>
+      </div>
+    </section>
+
+    <!-- 5. BRAND VIEW (PDMCARE or Samros Charnai) -->
+    <section class="view-section" id="view-brand">
+      <div class="brand-hero-panel" id="brandHeroPanel"></div>
+      <div class="section-block">
+        <div class="section-head">
+          <h3 id="brandCatalogHeading">ផលិតផលប្រចាំម៉ាក</h3>
+          <div class="brand-actions-row">
+            <button class="btn btn-outline btn-sm" id="brandOpenBookBtn" data-i18n="openInBook">មើលក្នុងសៀវភៅ Catalog</button>
+            <button class="btn btn-gold btn-sm" id="brandOpenPosterBtn" data-i18n="openBrandPoster">មើលតារាងតម្លៃ Poster</button>
+          </div>
+        </div>
+        <div class="one-third-grid" id="brandProductsGrid"></div>
+      </div>
+    </section>
+
+    <!-- 6. PRICE LIST POSTER VIEW (តារាងតម្លៃសម្រាប់ផលិតផលមួយៗ) -->
+    <section class="view-section" id="view-price-poster">
+      <div class="view-header no-print">
+        <div>
+          <span class="section-kicker">PROMOTIONAL &amp; WHOLESALE PRICE POSTER</span>
+          <h2 data-i18n="posterTitle">ទំព័រ Poster តារាងតម្លៃសម្រាប់ផលិតផលមួយៗ</h2>
+          <p class="muted-text" data-i18n="posterDesc">ជ្រើសរើសមើលតារាងតម្លៃរួម (Master Price Poster) ឬបង្កើត Poster ផ្សព្វផ្សាយសម្រាប់ផលិតផលនីមួយៗ រួចទាញយកជារូបភាព PNG ឬ Print ភ្លាមៗ។</p>
+        </div>
+        <div class="poster-toolbar">
+          <div class="filter-pills" id="posterModeTabs">
+            <button class="pill active" data-poster-mode="master" data-i18n="tabMasterPoster">តារាងតម្លៃរួម (All Products)</button>
+            <button class="pill" data-poster-mode="single" data-i18n="tabSinglePoster">Poster ផលិតផលនីមួយៗ</button>
+          </div>
+          <button class="btn btn-outline btn-sm" id="printPosterBtn">
+            🖨️ <span data-i18n="printPoster">Print / Save PDF</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Master Price Poster Mode -->
+      <div id="masterPosterPanel">
+        <div class="poster-controls-strip no-print">
+          <label>
+            <span>Theme:</span>
+            <select id="posterThemeSelect" class="select-input">
+              <option value="yellow-brand">PPDMCARE Brand Yellow</option>
+              <option value="obsidian-vip">Obsidian &amp; Bright Yellow VIP</option>
+              <option value="ivory-classic">Classic Ivory Print</option>
+            </select>
+          </label>
+          <label>
+            <span>Brand:</span>
+            <select id="posterBrandSelect" class="select-input">
+              <option value="all">PPDMCARE (Both Brands)</option>
+              <option value="PDMCARE">PDMCARE Only</option>
+              <option value="Samros Charnai">Samros Charnai Only</option>
+            </select>
+          </label>
+          <label>
+            <span>Shop Hotline:</span>
+            <input type="text" id="posterHotlineInput" class="text-input" value="012 888 999 / Telegram: @ppdmcare" />
+          </label>
+          <button class="btn btn-gold btn-sm" id="downloadMasterPosterBtn">⬇ Export Poster PNG</button>
+        </div>
+
+        <div class="master-poster-sheet theme-yellow-brand" id="masterPosterSheet">
+          <div class="poster-sheet-header">
+            <div class="poster-brand-mark">
+              <span class="poster-badge">OFFICIAL PRICE LIST • 2026</span>
+              <h2>PPDMCARE DIGITAL CATALOG</h2>
+              <p>PDMCARE Clinical Wellness × Samros Charnai Khmer Botanical</p>
+            </div>
+            <div class="poster-promo-callout">
+              <strong>PROMO TIERS</strong>
+              <span>Retail • Member (-15%) • VIP Agent (-28%)</span>
+            </div>
+          </div>
+
+          <div class="poster-table-wrap">
+            <table class="poster-price-table" id="masterPosterTable">
+              <thead>
+                <tr>
+                  <th>រូប &amp; SKU</th>
+                  <th>ឈ្មោះផលិតផល &amp; អត្ថប្រយោជន៍</th>
+                  <th>ទំហំ / Pack</th>
+                  <th>តម្លៃរាយ (Retail)</th>
+                  <th>តម្លៃសមាជិក (Member)</th>
+                  <th>តម្លៃដុំ VIP (5+ pcs)</th>
+                  <th class="no-print">សកម្មភាព</th>
+                </tr>
+              </thead>
+              <tbody id="masterPosterTbody"></tbody>
+            </table>
+          </div>
+
+          <div class="poster-sheet-footer">
+            <div>
+              <strong>PPDMCARE Cambodia Official Distributor</strong>
+              <p id="posterFooterHotline">ទំនាក់ទំនងកម្ម៉ង់ទិញ៖ 012 888 999 / Telegram: @ppdmcare</p>
+            </div>
+            <div class="poster-note-tag">
+              <span>🚚 Free Delivery Phnom Penh ($35+)</span>
+              <span>✓ 100% Authentic Guarantee</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Single Product Poster Studio Mode -->
+      <div id="singlePosterPanel" class="hidden">
+        <div class="single-poster-layout">
+          <div class="poster-customizer no-print">
+            <h3 data-i18n="customizeSinglePoster">កំណត់ Poster សម្រាប់ផលិតផលមួយ</h3>
+            <div class="form-group">
+              <label>ជ្រើសរើសផលិតផល (Select SKU)</label>
+              <select id="singlePosterSkuSelect" class="select-input full-width"></select>
+            </div>
+            <div class="form-group">
+              <label>ផ្ទាំងរចនា (Poster Style)</label>
+              <select id="singlePosterStyleSelect" class="select-input full-width">
+                <option value="yellow">PPDMCARE Brand Yellow</option>
+                <option value="obsidian">Obsidian &amp; Bright Yellow</option>
+                <option value="cream">Warm Sunlit Cream</option>
+                <option value="rose">Samros Rose Gold</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>ចំណងជើងប្រម៉ូសិន (Promo Ribbon)</label>
+              <input type="text" id="singlePosterBadgeInput" class="text-input full-width" value="SPECIAL OFFER • IN STOCK" />
+            </div>
+            <div class="form-group">
+              <label>លេខទូរស័ព្ទ / Page Name</label>
+              <input type="text" id="singlePosterContactInput" class="text-input full-width" value="Tel: 012 888 999 | @ppdmcare_official" />
+            </div>
+            <div class="poster-action-stack">
+              <button class="btn btn-primary full-width" id="downloadSinglePosterBtn">⬇ ទាញយក Poster ជារូបភាព (PNG)</button>
+              <button class="btn btn-outline full-width" id="addSinglePosterToCartBtn">🛒 បន្ថែមផលិតផលនេះចូលផ្ទាំងលក់</button>
+            </div>
+          </div>
+
+          <div class="single-poster-stage">
+            <div class="single-poster-card style-yellow" id="singlePosterCard"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. SALES POS PANEL (ផ្ទាំងសម្រាប់លក់) -->
+    <section class="view-section" id="view-sales-pos">
+      <div class="view-header">
+        <div>
+          <span class="section-kicker">POINT OF SALE &amp; ORDER MANAGEMENT</span>
+          <h2 data-i18n="salesTitle">ផ្ទាំងសម្រាប់លក់ និងចេញវិក្កយបត្រ (Sales POS)</h2>
+        </div>
+        <div class="pos-top-stats">
+          <div class="mini-stat">
+            <small data-i18n="todayOrders">វិក្កយបត្រសរុប</small>
+            <strong id="posTotalOrdersCount">0</strong>
+          </div>
+          <div class="mini-stat">
+            <small data-i18n="todayRevenue">ចំណូលសរុប</small>
+            <strong id="posTotalRevenue">$0.00</strong>
+          </div>
+          <button class="btn btn-outline btn-sm" id="toggleSalesHistoryBtn">
+            📜 <span data-i18n="orderHistoryBtn">ប្រវត្តិការលក់</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="pos-workspace" id="posWorkspace">
+        <!-- Left: Quick SKU Selector -->
+        <div class="pos-catalog-pane">
+          <div class="pos-filter-bar">
+            <div class="search-box">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="text" id="posSearchInput" placeholder="ស្វែងរក SKU ឬឈ្មោះផលិតផលដើម្បីលក់..." />
+            </div>
+            <div class="filter-pills" id="posBrandFilter">
+              <button class="pill active" data-pos-brand="all">All</button>
+              <button class="pill" data-pos-brand="PDMCARE">PDMCARE</button>
+              <button class="pill" data-pos-brand="Samros Charnai">Samros Charnai</button>
+            </div>
+          </div>
+          <div class="pos-sku-grid" id="posSkuGrid"></div>
+        </div>
+
+        <!-- Right: Cart & Checkout Register -->
+        <aside class="pos-register-pane">
+          <div class="register-header">
+            <h3>🧾 <span data-i18n="currentInvoice">កន្ត្រកលក់ &amp; វិក្កយបត្រ</span></h3>
+            <button class="btn-text-danger" id="clearCartBtn">សម្អាត (Clear)</button>
+          </div>
+
+          <div class="tier-selector-box">
+            <label data-i18n="priceTierLabel">ប្រភេទតម្លៃអតិថិជន (Customer Tier):</label>
+            <div class="tier-pills" id="posTierSelector">
+              <button class="pill active" data-tier="retail">Retail</button>
+              <button class="pill" data-tier="member">Member (-15%)</button>
+              <button class="pill" data-tier="vip">VIP Agent</button>
+            </div>
+          </div>
+
+          <div class="pos-cart-items" id="posCartItems">
+            <!-- Cart rows -->
+          </div>
+
+          <div class="pos-customer-form">
+            <div class="form-row-2">
+              <input type="text" id="custName" class="text-input" placeholder="ឈ្មោះអតិថិជន (Customer Name)" />
+              <input type="text" id="custPhone" class="text-input" placeholder="លេខទូរស័ព្ទ (Phone)" />
+            </div>
+            <input type="text" id="custAddress" class="text-input full-width" placeholder="ទីតាំងដឹកជញ្ជូន (Phnom Penh / Province)" />
+            <div class="form-row-3">
+              <div class="input-labeled">
+                <label>Discount (%)</label>
+                <input type="number" id="posDiscountInput" class="text-input" min="0" max="80" value="0" />
+              </div>
+              <div class="input-labeled">
+                <label>Delivery ($)</label>
+                <input type="number" id="posDeliveryInput" class="text-input" min="0" step="0.5" value="2.0" />
+              </div>
+              <div class="input-labeled">
+                <label>Payment</label>
+                <select id="posPaymentMethod" class="select-input">
+                  <option value="ABA KHQR">ABA KHQR</option>
+                  <option value="Cash">Cash (សាច់ប្រាក់)</option>
+                  <option value="Wing / ACLEDA">Wing / ACLEDA</option>
+                  <option value="COD">COD (ទទួលទើបបង់)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="pos-totals-summary">
+            <div class="total-line"><span>Subtotal</span><strong id="posSubtotal">$0.00</strong></div>
+            <div class="total-line"><span>Extra Discount</span><strong id="posDiscountAmt">-$0.00</strong></div>
+            <div class="total-line"><span>Delivery Fee</span><strong id="posDeliveryAmt">$0.00</strong></div>
+            <div class="total-line grand">
+              <span>Grand Total (USD / KHR)</span>
+              <div class="grand-values">
+                <strong id="posGrandTotal">$0.00</strong>
+                <small id="posGrandTotalKhr">0 ៛</small>
+              </div>
+            </div>
+          </div>
+
+          <button class="btn btn-primary btn-lg full-width" id="completeSaleBtn">
+            ✓ <span data-i18n="completeSale">បញ្ជាក់ការលក់ &amp; ចេញវិក្កយបត្រ</span>
+          </button>
+        </aside>
+      </div>
+
+      <!-- Sales History Drawer / Panel -->
+      <div class="sales-history-panel hidden" id="salesHistoryPanel">
+        <div class="section-head">
+          <h3>📊 ប្រវត្តិវិក្កយបត្រដែលបានលក់ (Sales History)</h3>
+          <div class="history-actions">
+            <button class="btn btn-outline btn-sm" id="exportSalesCsvBtn">⬇ Export CSV</button>
+            <button class="btn btn-primary btn-sm" id="backToPosBtn">← ត្រឡប់ទៅផ្ទាំងលក់</button>
+          </div>
+        </div>
+        <div class="history-table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Invoice #</th>
+                <th>កាលបរិច្ឆេទ</th>
+                <th>អតិថិជន</th>
+                <th>Tier / Payment</th>
+                <th>មុខទំនិញ</th>
+                <th>សរុប (USD)</th>
+                <th>សកម្មភាព</th>
+              </tr>
+            </thead>
+            <tbody id="salesHistoryTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- PRODUCT DETAIL MODAL (1/3 Part "View Detail" Modal) -->
+  <div class="modal-backdrop hidden" id="productDetailModal" role="dialog" aria-modal="true" aria-labelledby="detailModalTitle">
+    <div class="modal-card modal-detail">
+      <button class="modal-close" id="closeDetailModalBtn" aria-label="Close">✕</button>
+      <div class="detail-grid" id="productDetailContent"></div>
+    </div>
+  </div>
+
+  <!-- QUICK SEARCH MODAL (Ctrl+K) -->
+  <div class="modal-backdrop hidden" id="quickSearchModal" role="dialog" aria-modal="true">
+    <div class="modal-card modal-search">
+      <div class="search-modal-head">
+        <input type="text" id="globalSearchInput" placeholder="ស្វែងរកផលិតផល កូដ SKU ឬអត្ថប្រយោជន៍... (Type to search)" />
+        <button class="modal-close-inline" id="closeSearchModalBtn">ESC</button>
+      </div>
+      <div class="search-modal-results" id="globalSearchResults"></div>
+    </div>
+  </div>
+
+  <!-- RECEIPT / INVOICE MODAL -->
+  <div class="modal-backdrop hidden" id="receiptModal" role="dialog" aria-modal="true">
+    <div class="modal-card modal-receipt">
+      <button class="modal-close no-print" id="closeReceiptModalBtn" aria-label="Close">✕</button>
+      <div id="receiptContent"></div>
+      <div class="receipt-actions no-print">
+        <button class="btn btn-primary" id="printReceiptBtn">🖨️ Print Receipt</button>
+        <button class="btn btn-outline" id="doneReceiptBtn">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- FOOTER -->
+  <footer class="site-footer no-print">
+    <div class="footer-inner">
+      <div>
+        <strong>PPDMCARE Digital Catalog</strong>
+        <p>PDMCARE × Samros Charnai • Beauty, Wellness &amp; Botanical Skincare</p>
+      </div>
+      <div class="footer-links">
+        <button data-nav="home">Home</button>
+        <button data-nav="catalog-book">Catalog Book</button>
+        <button data-nav="all-sku">All SKU</button>
+        <button data-nav="price-poster">Price Poster</button>
+        <button data-nav="sales-pos">Sales POS</button>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

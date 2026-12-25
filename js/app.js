@@ -257,6 +257,12 @@
       btn.classList.toggle("active", isActive);
     });
 
+    document.querySelectorAll(".mobile-bottom-nav .mb-nav-btn").forEach((btn) => {
+      const btnNav = btn.getAttribute("data-nav");
+      const isActive = btnNav === targetView || (targetView === "login" && btnNav === "admin");
+      btn.classList.toggle("active", isActive);
+    });
+
     document.getElementById("taskbarNav")?.classList.remove("open");
     renderAllActiveViews();
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -996,7 +1002,9 @@
   function updateCartBadges() {
     const totalCount = state.cart.reduce((sum, i) => sum + i.qty, 0);
     const badge = document.getElementById("taskbarCartCount");
+    const mobileBadge = document.getElementById("mobileCartCount");
     if (badge) badge.textContent = totalCount;
+    if (mobileBadge) mobileBadge.textContent = totalCount;
   }
 
   function renderPosView() {
@@ -1154,6 +1162,7 @@
     content.innerHTML = `
       <div class="receipt-box">
         <div class="receipt-head">
+          <img src="assets/images/pdmcare-logo.png" alt="PDMCARE Logo" class="receipt-logo-img" />
           <h3>PPDMCARE OFFICIAL</h3>
           <small>PDMCARE × Samros Charnai • Sales Receipt</small><br />
           <small><strong>${invoice.id}</strong> • ${invoice.date}</small>

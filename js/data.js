@@ -391,6 +391,12 @@ window.PPDMCARE_DATA = {
     }
   ],
 
+  defaultVideo: {
+    title: "PPDMCARE Brand Story 2026",
+    subtitle: "វីដេអូណែនាំផលិតផល PDMCARE & Samros Charnai",
+    url: ""
+  },
+
   i18n: {
     km: {
       brandTag: "សៀវភៅកាតាឡុកឌីជីថល",
@@ -400,6 +406,18 @@ window.PPDMCARE_DATA = {
       navBook: "Catalog Book",
       navPoster: "Price Poster",
       navSales: "Sales POS",
+      navAdmin: "Admin",
+      videoBadge: "វីដេអូផលិតផល Catalog",
+      btnEditVideo: "កែ Video",
+      loginTitle: "ចូលប្រព័ន្ធគ្រប់គ្រង Admin",
+      loginSubtitle: "PPDMCARE & Samros Charnai Catalog CMS",
+      lblUsername: "ឈ្មោះអ្នកប្រើ (Username)",
+      lblPassword: "ពាក្យសម្ងាត់ (Password)",
+      btnSignIn: "ចូលប្រព័ន្ធ (Sign In)",
+      demoCredTitle: "គណនី Admin សម្រាប់សាកល្បង៖",
+      adminTitle: "ផ្ទាំងគ្រប់គ្រងផលិតផល រូបភាព តម្លៃ & វីដេអូ (Admin)",
+      adminDesc: "បន្ថែម ឬកែប្រែរូបភាពផលិតផល ឈ្មោះ អត្ថប្រយោជន៍ តារាងតម្លៃ និងវីដេអូនៅ Home Page — ទិន្នន័យរក្សាទុកស្វ័យប្រវត្តិ។",
+      btnLogout: "ចាកចេញ (Logout)",
       heroEyebrow: "កាតាឡុកផ្លូវការ PDMCARE & SAMROS CHARNAI",
       heroTitle: "សៀវភៅកាតាឡុកឌីជីថល និងប្រព័ន្ធលក់ PPDMCARE",
       heroSubtitle: "ស្វែងរកផលិតផលថែរក្សាសម្រស់ និងសុខភាពលំដាប់ខ្ពស់ពី PDMCARE និង Samros Charnai ក្នុងទម្រង់សៀវភៅ 1/3 Part Poster តារាងតម្លៃ និងប្រព័ន្ធលក់ពេញលេញ។",
@@ -447,6 +465,18 @@ window.PPDMCARE_DATA = {
       navBook: "Catalog Book",
       navPoster: "Price Poster",
       navSales: "Sales POS",
+      navAdmin: "Admin",
+      videoBadge: "Catalog Brand Video",
+      btnEditVideo: "Edit Video",
+      loginTitle: "Admin Portal Login",
+      loginSubtitle: "PPDMCARE & Samros Charnai Catalog CMS",
+      lblUsername: "Username",
+      lblPassword: "Password",
+      btnSignIn: "Sign In",
+      demoCredTitle: "Demo Admin Account:",
+      adminTitle: "Catalog Admin Manager",
+      adminDesc: "Upload product images, edit names, prices, benefits, and manage the Home Page video — changes save automatically.",
+      btnLogout: "Logout",
       heroEyebrow: "PDMCARE & SAMROS CHARNAI OFFICIAL CATALOG",
       heroTitle: "PPDMCARE Digital Catalog Book & Sales Workspace",
       heroSubtitle: "Explore luxury wellness and botanical skincare from PDMCARE and Samros Charnai in an interactive 1/3-part catalog book, printable price posters, and full POS checkout.",
